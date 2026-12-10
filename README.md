@@ -30,7 +30,8 @@ The report enables leadership to instantly detect high-risk accounts (*At Risk A
 <br>
 
 
-<img width="1645" height="917" alt="dashboard" src="https://github.com/user-attachments/assets/9506af03-61f4-4c6c-9160-d4e50592f0a7" />
+<img width="1376" height="767" alt="dashboard" src="https://github.com/user-attachments/assets/84cc9b96-0844-43a8-8ad7-ff677712b085" />
+
 
 
 
@@ -173,7 +174,8 @@ The model evaluates a full financial year (FY2025) across 4 strategic B2B accoun
 <br>
 
 
-<img width="1647" height="922" alt="dashboard_2" src="https://github.com/user-attachments/assets/ade864b8-ed2b-4a92-947c-0bed5eeef603" />
+<img width="1377" height="772" alt="dashboard_2" src="https://github.com/user-attachments/assets/479a7a0e-8ed9-4e65-8c30-ae2cc8df6f8b" />
+
 
 
 
