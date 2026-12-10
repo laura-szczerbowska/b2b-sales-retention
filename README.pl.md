@@ -173,7 +173,8 @@ Model przetwarza pełen rok obrotowy 2025 dla 4 kluczowych kontrahentów:
 <br>
 
 	 
-<img width="1375" height="772" alt="dashboard2" src="https://github.com/user-attachments/assets/439038ec-e450-415c-bb44-ebf545077b15" />
+<img width="1647" height="922" alt="dashboard_2" src="https://github.com/user-attachments/assets/d9ff1eb9-7e31-44ff-800d-fc5bbc4f195c" />
+
 
 
 
