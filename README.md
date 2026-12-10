@@ -30,7 +30,8 @@ The report enables leadership to instantly detect high-risk accounts (*At Risk A
 <br>
 
 
-<img width="1375" height="776" alt="dashboard" src="https://github.com/user-attachments/assets/507f8846-2de2-4f08-829a-56b95d41bf38" />
+<img width="1645" height="922" alt="dashboard" src="https://github.com/user-attachments/assets/776123eb-7ec0-4489-a5da-cd85a48a3de7" />
+
 
 
 <br>
