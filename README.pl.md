@@ -29,7 +29,8 @@ Raport umożliwia kadrze menedżerskiej natychmiastową identyfikację kontrahen
 <br>
 
 
-<img width="1375" height="776" alt="dashboard" src="https://github.com/user-attachments/assets/5262e376-8f39-4f7f-b7f7-ba6c04d0d9f2" />
+<img width="1645" height="922" alt="dashboard" src="https://github.com/user-attachments/assets/be50e6d0-3a69-4010-a56c-f4d8c4b5aaf7" />
+
 
 
 <br>
