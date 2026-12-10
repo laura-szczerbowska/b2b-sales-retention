@@ -15,7 +15,7 @@
 In B2B enterprise sales, systematic contraction in purchase volume rarely happens overnight. Early detection of decelerating quarterly trends enables Key Account Management to intervene proactively before an account fully churns to a competitor.
 
 **Project Objective:**  
-Develop an end-to-end analytical pipeline linking an ERP database directly to an interactive executive dashboard in Power BI. The solution aggregates transactions to quarterly intervals, tracks quarter-over-quarter (QoQ) revenue dynamics, and segments accounts by customer health and retention risk.
+Develop an end-to-end analytical pipeline linking an an ERP-style database directly to an interactive executive dashboard in Power BI. The solution aggregates transactions to quarterly intervals, tracks quarter-over-quarter (QoQ) revenue dynamics, and segments accounts by customer health and retention risk.
 
 
 <br>
@@ -78,7 +78,7 @@ The report enables leadership to instantly detect high-risk accounts (*At Risk A
 
 ## Architecture & SQL Analytical Layer
 
-Following a *Database First* architecture, intensive time-series transformations and categorical status flagging were offloaded to the database engine, eliminating redundant DAX calculations and streamlining Power BI rendering performance.
+Following a *Database First* architecture, intensive time-series transformations and categorical status flagging were offloaded to the database engine, offloaded to the database engine, while DAX is used for KPI measures and streamlining Power BI rendering performance.
 
 ### Applied SQL Techniques:
 1. **Common Table Expressions (CTE):** Structured two-stage data transformation separating quarterly rollups from time-series window evaluation.
@@ -206,7 +206,7 @@ b2b-sales-retention/
 ├── sql/
 │   ├── 01_schema_and_data.sql           # Tables and synthetic data
 │   └── 02_sales_trend_report.sql        # CTE, LAG() window function and revenue trend classification
-├── b2b_revenue_retention_dashboard.pbix   # Production Power BI dashboard with embedded dataset
+├── b2b_revenue_retention_dashboard.pbix   # Power BI dashboard with embedded dataset
 ├── README.md                              # English documentation
 └── README.pl.md                           # Polish documentation
 ```
