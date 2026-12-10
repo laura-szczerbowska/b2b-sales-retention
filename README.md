@@ -173,7 +173,8 @@ The model evaluates a full financial year (FY2025) across 4 strategic B2B accoun
 <br>
 
 
-<img width="1375" height="772" alt="dashboard2" src="https://github.com/user-attachments/assets/94fafbc6-feb7-4826-8b72-35fcb1e8981f" />
+<img width="1647" height="922" alt="dashboard_2" src="https://github.com/user-attachments/assets/ade864b8-ed2b-4a92-947c-0bed5eeef603" />
+
 
 
 
