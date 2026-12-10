@@ -15,7 +15,7 @@
 W relacjach handlowych B2B systematyczny spadek wartości zamówień rzadko następuje z dnia na dzień. Wczesne wykrycie ujemnej dynamiki pozwala zespołowi sprzedaży (Key Account Management) zareagować, zanim kontrahent całkowicie odejdzie do konkurencji (churn).
 
 **Cel projektu:**
-Zbudowanie potoku analitycznego łączącego bazę danych ERP z interaktywnym dashboardem operacyjno-zarządczym w Power BI. Rozwiązanie agreguje transakcje do poziomów kwartalnych, śledzi dynamikę przychodów kwartał do kwartału (QoQ) oraz segmentuje portfel klientów pod kątem ryzyka retencyjnego.
+Zbudowanie potoku analitycznego łączącego bazę danych w stylu ERP z interaktywnym dashboardem operacyjno-zarządczym w Power BI. Rozwiązanie agreguje transakcje do poziomów kwartalnych, śledzi dynamikę przychodów kwartał do kwartału (QoQ) oraz segmentuje portfel klientów pod kątem ryzyka retencyjnego.
 
 
 <br>
@@ -52,7 +52,8 @@ Raport umożliwia kadrze menedżerskiej natychmiastową identyfikację kontrahen
 ### Architektura systemu i przepływ danych
 
 
-1. Schemat Bazy Danych i Zasilenie Danych (01_init_schema_and_seed.sql)
+```text
+1. Schemat Bazy Danych i Zasilenie Danych (01_schema_and_data.sql)
    ├── DDL: Utworzenie tabel relacyjnych (customers, orders z kluczami PK/FK)
    └── Dane testowe (Seed): Syntetyczne rekordy transakcyjne z zaplanowanymi wzorcami zachowań klientów
        │
@@ -68,6 +69,7 @@ Raport umożliwia kadrze menedżerskiej natychmiastową identyfikację kontrahen
    ├── Kafelki alertowe KPI: Liczba kont zagrożonych odejściem ('At Risk Accounts') i Przychód
    ├── Analiza trendu: Wykres liniowy dynamiki sprzedaży kwartał do kwartału (FY2025)
    └── Macierz kondycji kont: Formatowanie warunkowe statusów z dynamicznym filtrowaniem klientów
+```
 
 
 <br>
@@ -75,7 +77,7 @@ Raport umożliwia kadrze menedżerskiej natychmiastową identyfikację kontrahen
 
 ## Architektura rozwiązania i warstwa SQL
 
-Zgodnie z zasadą *Database First*, złożone kalkulacje okresowe i logiczne flagowanie trendów zostały zrealizowane bezpośrednio w zapytaniu SQL, odciążając silnik Power BI i eliminując potrzebę tworzenia skomplikowanych miar DAX.
+Zgodnie z zasadą *Database First*, złożone kalkulacje okresowe i logiczne flagowanie trendów zostały zrealizowane bezpośrednio w zapytaniu SQL, odciążając silnik Power BI. W DAX powstały jedynie miary KPI (zmiana QoQ %, liczba klientów zagrożonych, przychód zagrożony).
 
 ### Zastosowane techniki SQL:
 1. **Common Table Expressions (CTE):** Dwuetapowa transformacja danych: najpierw agregacja kwartalna, następnie analiza szeregów czasowych.
@@ -173,8 +175,7 @@ Model przetwarza pełen rok obrotowy 2025 dla 4 kluczowych kontrahentów:
 <br>
 
 	 
-<img width="1647" height="922" alt="dashboard_2" src="https://github.com/user-attachments/assets/d9ff1eb9-7e31-44ff-800d-fc5bbc4f195c" />
-
+<img width="1375" height="772" alt="dashboard2" src="https://github.com/user-attachments/assets/439038ec-e450-415c-bb44-ebf545077b15" />
 
 
 
@@ -200,13 +201,15 @@ Model przetwarza pełen rok obrotowy 2025 dla 4 kluczowych kontrahentów:
 
 ## Struktura repozytorium
 
+```text
 b2b-sales-retention/
 ├── sql/
 │   ├── 01_schema_and_data.sql        # Schemat tabel DDL oraz zasilenie danymi testowymi
-│   └── 02_sales_trend_report.sql         # Zapytanie analityczne z CTE, LAG() i logiką statusów
+│   └── 02_sales_trend_report.sql     # Zapytanie analityczne z CTE, LAG() i logiką statusów
 ├── b2b_revenue_retention_dashboard.pbix   # Raport Power BI z gotowym modelem danych
 ├── README.md
 └── README.pl.md
+```
 
 
 <br>
@@ -229,7 +232,7 @@ cd b2b-sales-retention
 Uruchomienie dashboardu Power BI
 ```
 Otwórz plik b2b_revenue_retention_dashboard.pbix bezpośrednio w programie Power BI Desktop.
-Plik posiada osadzony model danych - raport jest od razu w pełni interaktywny (filtry, slicery, drill-down).
+Plik posiada osadzony model danych - raport jest od razu w pełni interaktywny (filtry, slicery).
 ```
 
 Weryfikacja zapytania SQL
