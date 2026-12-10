@@ -29,7 +29,8 @@ Raport umożliwia kadrze menedżerskiej natychmiastową identyfikację kontrahen
 <br>
 
 
-<img width="1645" height="917" alt="dashboard" src="https://github.com/user-attachments/assets/ca3b651b-099f-41a1-afa2-751c7c6a8999" />
+<img width="1376" height="767" alt="dashboard" src="https://github.com/user-attachments/assets/5a00c5da-8adb-4e79-8416-2d36a905f3e2" />
+
 
 
 
@@ -175,7 +176,8 @@ Model przetwarza pełen rok obrotowy 2025 dla 4 kluczowych kontrahentów:
 <br>
 
 	 
-<img width="1647" height="922" alt="dashboard_2" src="https://github.com/user-attachments/assets/6c2f01f1-0c29-4b85-bf1c-5e75c89a4970" />
+<img width="1377" height="772" alt="dashboard_2" src="https://github.com/user-attachments/assets/0c023c20-246f-4fe7-aa29-732c44e92b5c" />
+
 
 
 
