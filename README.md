@@ -24,7 +24,7 @@ Develop an end-to-end analytical pipeline linking an ERP database directly to an
 
 ## Power BI Executive Dashboard
 
-The report enables leadership to instantly detect high-risk accounts (*At Risk Accounts*) while tracking cross-sectional order volumes and quarterly revenue trajectories:
+The report enables leadership to instantly detect high-risk accounts (*At Risk Accounts*) while tracking quarter-over-quarter revenue changes and quarterly revenue trajectories:
 
 
 <br>
@@ -39,12 +39,12 @@ The report enables leadership to instantly detect high-risk accounts (*At Risk A
 
 
 ### Key Dashboard Components:
-- **Core KPI Cards:** High-level summary of total completed orders (15) and gross portfolio revenue (837.00k PLN).
-- **"At Risk Accounts" KPI:** Critical alert indicator flagging accounts with declining revenue in the most recent period (2 accounts).
-- **Line Chart (Quarterly Revenue Trend by Key Account):** Visualizing multi-directional revenue trajectories across FY2025 (Q1-Q4).
-- **Bar Chart (Total Orders by Company):** Breakdown of total transaction engagement per account.
-- **Status Matrix (Conditional Formatting):** Detailed account performance table featuring automated red highlights for the `Decline` status.
-- **Interactive Slicer (Choose company name...):** Dynamic cross-filtering isolating specific client accounts.
+- **KPI Cards:** Total Orders (15), Total Revenue (837.00k PLN), At Risk Accounts (1 – Apex Solutions Ltd) and Revenue at Risk (20.00k PLN in Q4).
+- **Revenue Share by Account:** Donut chart showing each account's share of annual revenue.
+- **QoQ Revenue Change % by Account (Q4 2025):** Bar chart highlighting declining accounts in red.
+- **Quarterly Revenue Trend by Key Account:** Line chart of revenue trajectories across Q1–Q4 2025.
+- **Account Performance Table:** Quarterly revenue, previous quarter revenue, QoQ change % and trend status, with `Decline` highlighted in red.
+- **Interactive Slicer (Choose company name...):** Filters all visuals by company.
 
 
 <br>
@@ -167,7 +167,7 @@ The model evaluates a full financial year (FY2025) across 4 strategic B2B accoun
 ## Analytical Insights & Prescriptive Business Actions
 
 1. **Urgent Retention Alert - Case Study: Apex Solutions Ltd:**
-   - Generated the portfolio's highest initial baseline in Q1 (120k PLN), followed by three consecutive quarterly declines: 50k $\to$ 30k $\to$ 20k PLN (-83.3% YoY total contraction).
+   - Generated the portfolio's highest initial baseline in Q1 (120k PLN), followed by three consecutive quarterly declines: 50k $\to$ 30k $\to$ 20k PLN (-83.3% decline from Q1 to Q4).
    - **Recommendation:** Initiate an executive-level account review to investigate potential friction points (pricing pressure, operational SLA breaches, or competitor displacement).
 
 <br>
@@ -183,7 +183,7 @@ The model evaluates a full financial year (FY2025) across 4 strategic B2B accoun
 
 
 2. **Primary Revenue Engine (Vanguard Retail Inc):**
-   - Scaled rapidly from 25k PLN in Q1 to 110k PLN in Q4 (+340% YoY expansion).
+   - Scaled rapidly from 25k PLN in Q1 to 110k PLN in Q4 (+340% growth from Q1 to Q4).
    - **Recommendation:** Transition the account into an enterprise loyalty tier and lock in a multi-year master service agreement.
 
 3. **Seasonality vs. Normalization (Nordic Logistics AS):**
@@ -203,8 +203,8 @@ The model evaluates a full financial year (FY2025) across 4 strategic B2B accoun
 ```text
 b2b-sales-retention/
 ├── sql/
-│   └── 01_schema_and_data.sql           # End-to-end CTEs, LAG() window functions, and categorization logic
-│ 	└── 02_sales_trend_report.sql  
+│   ├── 01_schema_and_data.sql           # Tables and synthetic data
+│   └── 02_sales_trend_report.sql        # CTE, LAG() window function and revenue trend classification
 ├── b2b_revenue_retention_dashboard.pbix   # Production Power BI dashboard with embedded dataset
 ├── README.md                              # English documentation
 └── README.pl.md                           # Polish documentation
@@ -236,8 +236,8 @@ The report includes an embedded data model, providing immediate interactivity ac
 
 Review the SQL Query
 ```
-Open b2b_revenue_analysis.sql in any code editor or database client.
-The script provides the complete end-to-end data pipeline, including CTEs, LAG() window functions, and CASE WHEN business logic.
+Run sql/01_schema_and_data.sql to create the tables and load the data,
+then run sql/02_sales_trend_report.sql (CTE, LAG() window function and CASE WHEN business logic).
 ```
 
 <br>

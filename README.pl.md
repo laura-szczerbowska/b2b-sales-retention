@@ -23,7 +23,7 @@ Zbudowanie potoku analitycznego łączącego bazę danych ERP z interaktywnym da
 
 ## Dashboard zarządczy Power BI (Executive Summary)
 
-Raport umożliwia kadrze menedżerskiej natychmiastową identyfikację kontrahentów z grupy ryzyka (*At Risk Accounts*) oraz przekrojową ocenę wolumenu i przychodu w ujęciu kwartalnym:
+Raport umożliwia kadrze menedżerskiej natychmiastową identyfikację kontrahentów z grupy ryzyka (*At Risk Accounts*) oraz śledzenie zmian przychodu kwartał do kwartału i trendów kwartalnych:
 
 
 <br>
@@ -39,12 +39,12 @@ Raport umożliwia kadrze menedżerskiej natychmiastową identyfikację kontrahen
 
 
 ### Kluczowe komponenty raportu:
-- **Karty metryk KPI:** Syntetyczny podgląd łącznej liczby zamówień (15) oraz zagregowanego przychodu (837,00 tys. zł).
-- **KPI "At Risk Accounts":** Wskaźnik alarmowy prezentujący liczbę kontrahentów, u których odnotowano spadek przychodów w ostatnim analizowanym okresie (2 podmioty).
-- **Wykres liniowy (Quarterly Revenue Trend by Key Account):** Prezentacja dynamicznych trajektorii przychodowych poszczególnych klientów w roku 2025 (Q1–Q4).
-- **Wykres słupkowy (Total orders by Company):** Zestawienie łącznego wolumenu zrealizowanych zamówień.
-- **Macierz statusowa (Formatowanie warunkowe):** Tabela szczegółowa z automatycznym wyróżnianiem statusu `Decline` w kolorze czerwonym.
-- **Interaktywny slicer (Choose company name...):** Dynamiczne filtrowanie całego widoku do wybranego kontrahenta.
+- **Karty KPI:** Łączna liczba zamówień (15), przychód (837,00 tys. zł), liczba klientów zagrożonych (1 – Apex Solutions Ltd) oraz przychód zagrożony (20,00 tys. zł w Q4).
+- **Wykres pierścieniowy (Revenue Share by Account):** Udział poszczególnych klientów w rocznym przychodzie.
+- **Wykres słupkowy (QoQ Revenue Change % by Account, Q4 2025):** Zmiana przychodu względem poprzedniego kwartału, spadki wyróżnione na czerwono.
+- **Wykres liniowy (Quarterly Revenue Trend by Key Account):** Przychód poszczególnych klientów w kwartałach Q1–Q4 2025.
+- **Tabela szczegółowa:** Przychód kwartalny, przychód z poprzedniego kwartału, zmiana % oraz status, z wyróżnieniem `Decline` na czerwono.
+- **Interaktywny slicer (Choose company name...):** Filtrowanie wszystkich wizualizacji według klienta.
 
 
 <br>
@@ -57,7 +57,7 @@ Raport umożliwia kadrze menedżerskiej natychmiastową identyfikację kontrahen
    └── Dane testowe (Seed): Syntetyczne rekordy transakcyjne z zaplanowanymi wzorcami zachowań klientów
        │
        ▼
-2. Warstwa Analityczna i Transformacji SQL (02_b2b_revenue_analysis.sql)
+2. Warstwa Analityczna i Transformacji SQL (02_sales_trend_report.sql)
    ├── Relacja i filtrowanie: Segment strategiczny 'Key Account' oraz status 'Completed'
    ├── Normalizacja czasu: Zaokrąglenie do granic kwartałów za pomocą DATE_TRUNC()
    ├── Analiza szeregu czasowego: Funkcja okna LAG() OVER (PARTITION BY customer_id ORDER BY kwartał)
@@ -166,7 +166,7 @@ Model przetwarza pełen rok obrotowy 2025 dla 4 kluczowych kontrahentów:
 
 1. **Pilny alert retencyjny (Apex Solutions Ltd):**
    - Klient generował w Q1 największy pojedynczy przychód (120 tys. zł).
-   - W kolejnych kwartałach nastąpił stały spadek: 50 tys. $\to$ 30 tys. $\to$ 20 tys. zł (łącznie -83,3% w skali roku).
+   - W kolejnych kwartałach nastąpił stały spadek: 50 tys. $\to$ 30 tys. $\to$ 20 tys. zł (łącznie -83,3% między Q1 a Q4).
    - **Rekomendacja:** Zorganizowanie bezpośredniego spotkania na szczeblu dyrektorskim w celu weryfikacji przyczyn niezadowolenia (jakość obsługi, pricing, konkurencja).
 
 
@@ -182,7 +182,7 @@ Model przetwarza pełen rok obrotowy 2025 dla 4 kluczowych kontrahentów:
 
 
 2. **Główny motor wzrostu (Vanguard Retail Inc):**
-   - Skalowanie współpracy z poziomu 25 tys. zł w Q1 do 110 tys. zł w Q4 (+340% r/r).
+   - Skalowanie współpracy z poziomu 25 tys. zł w Q1 do 110 tys. zł w Q4 (+340% między Q1 a Q4).
    - **Rekomendacja:** Objęcie klienta dedykowanym programem partnerskim i zaoferowanie kontraktu długoterminowego.
 
 3. **Sezonowość vs. stabilizacja (Nordic Logistics AS):**
@@ -199,10 +199,10 @@ Model przetwarza pełen rok obrotowy 2025 dla 4 kluczowych kontrahentów:
 
 ## Struktura repozytorium
 
-b2b-sales-retention-sql/
+b2b-sales-retention/
 ├── sql/
 │   ├── 01_schema_and_data.sql        # Schemat tabel DDL oraz zasilenie danymi testowymi
-│   └── 02_sales_trend_reports.sql        # Zapytanie analityczne z CTE, LAG() i logiką statusów
+│   └── 02_sales_trend_report.sql         # Zapytanie analityczne z CTE, LAG() i logiką statusów
 ├── b2b_revenue_retention_dashboard.pbix   # Raport Power BI z gotowym modelem danych
 ├── README.md
 └── README.pl.md
@@ -233,7 +233,7 @@ Plik posiada osadzony model danych - raport jest od razu w pełni interaktywny (
 
 Weryfikacja zapytania SQL
 ```
-Otwórz plik b2b_revenue_analysis.sql w edytorze kodu lub narzędziu bazodanowym.
+Uruchom sql/01_schema_and_data.sql (tabele i dane), a następnie sql/02_sales_trend_report.sql.
 Zapytanie zawiera pełną logikę agregacji, funkcję okna LAG() oraz kategoryzację statusów za pomocą CASE WHEN.
 ```
 
