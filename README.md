@@ -3,6 +3,7 @@
 </div>
 
 # B2B Revenue Dynamics & Retention Analytics (SQL & Power BI)
+**Project focus:** Business logic in SQL (CTEs, `LAG()`), quarter-over-quarter revenue dynamics, early churn-risk detection, flagged an account with an 83% revenue drop between Q1 and Q4.
 
 > **Data Notice:** All transactional records, client names, and financial figures used across this project are synthetic and were generated strictly for demonstration and portfolio purposes.
 
