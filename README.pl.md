@@ -4,6 +4,8 @@
 
 # Analiza Retencji i Trendu Przychodów B2B (SQL & Power BI)
 
+**Najważniejsze w projekcie:** logika biznesowa w SQL (CTE, `LAG()`), dynamika przychodów kwartał do kwartału, wczesne wykrywanie klientów zagrożonych odejściem, wykrycie klienta ze spadkiem przychodu o 83% między Q1 a Q4
+
 > **Uwaga dotycząca danych:** Wszystkie dane transakcyjne, nazwy kontrahentów oraz wartości finansowe wykorzystane w tym projekcie mają charakter syntetyczny i zostały wygenerowane wyłącznie na potrzeby demonstracyjne.
 
 
